@@ -32,14 +32,14 @@ import { generateId } from '../utils/format';
 
 const STORAGE_KEYS = {
   BRANDS: 'cc_brands_v1',
-  PHONES: 'cc_phones_v2',
-  ACCESSORIES: 'cc_accessories_v3',
+  PHONES: 'cc_phones_v3',
+  ACCESSORIES: 'cc_accessories_v4',
   CART: 'cc_cart_v1',
   WISHLIST: 'cc_wishlist_v1',
   ORDERS: 'cc_orders_v1',
   REPAIRS: 'cc_repairs_v1',
   COUPONS: 'cc_coupons_v1',
-  BANNERS: 'cc_banners_v2',
+  BANNERS: 'cc_banners_v3',
   REVIEWS: 'cc_reviews_v1',
   USER: 'cc_user_v1',
   SETTINGS: 'cc_settings_v2',
