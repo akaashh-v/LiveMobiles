@@ -3,10 +3,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   Heart,
   Menu,
+  Moon,
   Search,
   ShieldCheck,
   ShoppingCart,
   Smartphone,
+  Sun,
   User,
   Wrench,
   X,
@@ -24,6 +26,8 @@ export const Navbar: React.FC = () => {
     wishlistIds,
     currentUser,
     storeSettings,
+    darkMode,
+    toggleDarkMode,
   } = useStore();
   const [query, setQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
@@ -115,7 +119,7 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
       {/* Top utility bar */}
       <div className="bg-slate-900 text-slate-200 text-xs py-1.5 px-4 hidden sm:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -151,10 +155,10 @@ export const Navbar: React.FC = () => {
               <Smartphone className="w-5 h-5" />
             </div>
             <div className="leading-tight">
-              <span className="font-display font-bold text-base sm:text-lg text-slate-900 block">
+              <span className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white block">
                 {storeSettings.storeName}
               </span>
-              <span className="text-[10px] font-medium text-indigo-600 tracking-wide uppercase hidden sm:block">
+              <span className="text-[10px] font-medium text-indigo-600 dark:text-indigo-400 tracking-wide uppercase hidden sm:block">
                 Store & Express Repair
               </span>
             </div>
@@ -167,7 +171,7 @@ export const Navbar: React.FC = () => {
             <Link
               key={link.label}
               to={link.to}
-              className="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/60 transition-colors whitespace-nowrap"
+              className="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50/60 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
             >
               {link.label}
             </Link>
@@ -216,6 +220,15 @@ export const Navbar: React.FC = () => {
 
         {/* Right Actions */}
         <div className="flex items-center gap-1.5 sm:gap-2">
+          <button
+            onClick={toggleDarkMode}
+            aria-label="Toggle Dark Mode"
+            title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            {darkMode ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5" />}
+          </button>
+
           {currentUser?.role === 'admin' && (
             <Link
               to="/admin"
@@ -228,7 +241,7 @@ export const Navbar: React.FC = () => {
 
           <Link
             to="/account"
-            className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-slate-700 hover:bg-slate-100 text-sm font-medium"
+            className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium"
           >
             <User className="w-5 h-5" />
             <span className="hidden xl:inline">
@@ -238,7 +251,7 @@ export const Navbar: React.FC = () => {
 
           <Link
             to="/account?tab=wishlist"
-            className="relative p-2 rounded-xl text-slate-700 hover:bg-slate-100"
+            className="relative p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
             aria-label="Wishlist"
           >
             <Heart className="w-5 h-5" />

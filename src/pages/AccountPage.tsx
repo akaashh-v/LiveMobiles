@@ -20,6 +20,7 @@ export const AccountPage: React.FC = () => {
     currentUser,
     loginUser,
     signupUser,
+    loginDemoCustomer,
     loginDemoAdmin,
     logoutUser,
     orders,
@@ -168,7 +169,15 @@ export const AccountPage: React.FC = () => {
             </button>
           </div>
 
-          <div className="border-t border-slate-100 pt-4">
+          <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-2.5">
+            <button
+              type="button"
+              onClick={loginDemoCustomer}
+              className="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <User className="w-4 h-4" />
+              Quick Demo Customer Login
+            </button>
             <button
               type="button"
               onClick={loginDemoAdmin}

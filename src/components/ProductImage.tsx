@@ -18,16 +18,16 @@ export const ProductImage: React.FC<ProductImageProps> = ({
 
   if (!src || failed) {
     return (
-      <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-500 p-4 rounded-xl select-none">
-        <div className="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center mb-2 text-indigo-600">
+      <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 text-slate-500 dark:text-slate-300 p-4 rounded-xl select-none">
+        <div className="w-12 h-12 rounded-2xl bg-white dark:bg-slate-800 shadow-sm flex items-center justify-center mb-2 text-indigo-600 dark:text-indigo-400">
           <PhoneIcon className="w-6 h-6" />
         </div>
         {brand && (
-          <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
             {brand}
           </span>
         )}
-        <span className="text-xs font-medium text-slate-600 text-center line-clamp-2 mt-0.5">
+        <span className="text-xs font-medium text-slate-600 dark:text-slate-300 text-center line-clamp-2 mt-0.5">
           {alt}
         </span>
       </div>
@@ -39,6 +39,7 @@ export const ProductImage: React.FC<ProductImageProps> = ({
       src={src}
       alt={alt}
       loading="lazy"
+      referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
     />

@@ -14,8 +14,6 @@ export const CartPage: React.FC = () => {
   const [couponError, setCouponError] = useState('');
 
   const subtotal = cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-  const totalMrp = cart.reduce((sum, item) => sum + item.originalPrice * item.quantity, 0);
-  const productSavings = Math.max(0, totalMrp - subtotal);
 
   const appliedCoupon = coupons.find(
     (c) => c.code.toUpperCase() === appliedCouponCode.toUpperCase() && c.isActive
@@ -106,12 +104,7 @@ export const CartPage: React.FC = () => {
                 )}
 
                 <div className="flex items-baseline gap-2 mt-2">
-                  <span className="font-bold text-slate-900">{formatINR(item.unitPrice)}</span>
-                  {item.originalPrice > item.unitPrice && (
-                    <span className="text-xs text-slate-400 line-through">
-                      {formatINR(item.originalPrice)}
-                    </span>
-                  )}
+                  <span className="font-bold text-slate-900 dark:text-white">{formatINR(item.unitPrice)}</span>
                 </div>
 
                 <div className="flex items-center justify-between mt-3">
@@ -179,16 +172,10 @@ export const CartPage: React.FC = () => {
             )}
 
             <div className="border-t border-slate-100 pt-4 space-y-2.5 text-sm">
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-slate-600 dark:text-slate-300">
                 <span>Subtotal</span>
-                <span className="font-medium text-slate-900">{formatINR(subtotal)}</span>
+                <span className="font-medium text-slate-900 dark:text-white">{formatINR(subtotal)}</span>
               </div>
-              {productSavings > 0 && (
-                <div className="flex justify-between text-emerald-700">
-                  <span>MRP Discount</span>
-                  <span>− {formatINR(productSavings)}</span>
-                </div>
-              )}
               {couponDiscount > 0 && (
                 <div className="flex justify-between text-emerald-700">
                   <span>Coupon ({appliedCoupon?.code})</span>

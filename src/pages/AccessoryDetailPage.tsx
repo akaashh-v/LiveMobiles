@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { CheckCircle2, MessageCircle, ShoppingCart, Star, Zap } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { buildWhatsAppUrl, calcDiscountPercent, formatINR } from '../utils/format';
+import { buildWhatsAppUrl, formatINR } from '../utils/format';
 import { ProductImage } from '../components/ProductImage';
 
 export const AccessoryDetailPage: React.FC = () => {
@@ -24,7 +24,6 @@ export const AccessoryDetailPage: React.FC = () => {
     );
   }
 
-  const discount = calcDiscountPercent(acc.price, acc.originalPrice);
   const inStock = acc.stockQty > 0;
 
   const handleAdd = (goCheckout = false) => {
@@ -88,15 +87,7 @@ export const AccessoryDetailPage: React.FC = () => {
           </div>
 
           <div className="flex items-baseline gap-3 pt-1">
-            <span className="text-3xl font-extrabold text-slate-900">{formatINR(acc.price)}</span>
-            {acc.originalPrice > acc.price && (
-              <>
-                <span className="text-base text-slate-400 line-through">
-                  {formatINR(acc.originalPrice)}
-                </span>
-                <span className="text-sm font-bold text-emerald-600">{discount}% off</span>
-              </>
-            )}
+            <span className="text-3xl font-extrabold text-slate-900 dark:text-white">{formatINR(acc.price)}</span>
           </div>
 
           <p className="text-sm text-slate-600 leading-relaxed">{acc.description}</p>

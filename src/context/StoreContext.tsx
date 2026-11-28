@@ -32,17 +32,18 @@ import { generateId } from '../utils/format';
 
 const STORAGE_KEYS = {
   BRANDS: 'cc_brands_v1',
-  PHONES: 'cc_phones_v1',
-  ACCESSORIES: 'cc_accessories_v2',
+  PHONES: 'cc_phones_v2',
+  ACCESSORIES: 'cc_accessories_v3',
   CART: 'cc_cart_v1',
   WISHLIST: 'cc_wishlist_v1',
   ORDERS: 'cc_orders_v1',
   REPAIRS: 'cc_repairs_v1',
   COUPONS: 'cc_coupons_v1',
-  BANNERS: 'cc_banners_v1',
+  BANNERS: 'cc_banners_v2',
   REVIEWS: 'cc_reviews_v1',
   USER: 'cc_user_v1',
-  SETTINGS: 'cc_settings_v1',
+  SETTINGS: 'cc_settings_v2',
+  DARK_MODE: 'cc_dark_mode_v1',
 };
 
 function loadState<T>(key: string, fallback: T): T {
@@ -109,8 +110,11 @@ interface StoreContextValue {
   // Auth & Profile
   loginUser: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
   signupUser: (fullName: string, email: string, phone: string, password: string) => Promise<{ ok: boolean; error?: string }>;
+  loginDemoCustomer: () => void;
   loginDemoAdmin: () => void;
   logoutUser: () => Promise<void>;
+  darkMode: boolean;
+  toggleDarkMode: () => void;
   addAddress: (address: Omit<Address, 'id'>) => void;
   removeAddress: (addressId: string) => void;
   addReview: (review: Omit<Review, 'id' | 'createdAt'>) => void;
@@ -150,6 +154,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [storeSettings, setStoreSettings] = useState<StoreSettings>(() =>
     loadState(STORAGE_KEYS.SETTINGS, DEFAULT_STORE_SETTINGS)
   );
+  const [darkMode, setDarkMode] = useState<boolean>(() => loadState(STORAGE_KEYS.DARK_MODE, false));
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    localStorage.setItem(STORAGE_KEYS.DARK_MODE, JSON.stringify(darkMode));
+  }, [darkMode]);
+
+  const toggleDarkMode = () => setDarkMode((prev) => !prev);
 
   // Persist to localStorage
   useEffect(() => localStorage.setItem(STORAGE_KEYS.BRANDS, JSON.stringify(brands)), [brands]);
@@ -445,11 +457,34 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return { ok: true };
   };
 
+  const loginDemoCustomer = () => {
+    setCurrentUser({
+      id: 'customer-demo-1',
+      fullName: 'Aarav Sharma',
+      email: 'customer@livemobiles.in',
+      phone: '9876543210',
+      role: 'customer',
+      addresses: [
+        {
+          id: 'addr-demo-1',
+          fullName: 'Aarav Sharma',
+          phone: '9876543210',
+          addressLine1: '42, 12th Main, Indiranagar',
+          city: 'Bengaluru',
+          state: 'Karnataka',
+          pincode: '560038',
+          isDefault: true,
+        },
+      ],
+      createdAt: new Date().toISOString(),
+    });
+  };
+
   const loginDemoAdmin = () => {
     setCurrentUser({
       id: 'admin-local-1',
       fullName: 'Store Owner (Admin)',
-      email: 'admin@cellcraftmobile.in',
+      email: 'admin@livemobiles.in',
       phone: storeSettings.phone,
       role: 'admin',
       addresses: [],
@@ -581,8 +616,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       findRepairBooking,
       loginUser,
       signupUser,
+      loginDemoCustomer,
       loginDemoAdmin,
       logoutUser,
+      darkMode,
+      toggleDarkMode,
       addAddress,
       removeAddress,
       addReview,
@@ -613,6 +651,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       wishlistIds,
       currentUser,
       storeSettings,
+      darkMode,
     ]
   );
 

@@ -12,7 +12,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { buildWhatsAppUrl, calcDiscountPercent, formatDateIN, formatINR } from '../utils/format';
+import { buildWhatsAppUrl, formatDateIN, formatINR } from '../utils/format';
 import { ProductImage } from '../components/ProductImage';
 import { ProductCard } from '../components/ProductCard';
 
@@ -65,7 +65,6 @@ export const ProductDetailPage: React.FC = () => {
 
   const activeVariant =
     phone.variants.find((v) => v.id === selectedVariantId) || phone.variants[0];
-  const discount = calcDiscountPercent(activeVariant.price, activeVariant.originalPrice);
   const inStock = activeVariant.stockQty > 0 && activeVariant.isAvailable;
   const wishlisted = isWishlisted(phone.id);
 
@@ -259,21 +258,13 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* Price */}
-          <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+          <div className="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700">
             <div className="flex items-baseline gap-3 flex-wrap">
-              <span className="text-3xl font-extrabold text-slate-900">
+              <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
                 {formatINR(activeVariant.price)}
               </span>
-              {activeVariant.originalPrice > activeVariant.price && (
-                <>
-                  <span className="text-base text-slate-400 line-through">
-                    {formatINR(activeVariant.originalPrice)}
-                  </span>
-                  <span className="text-sm font-bold text-emerald-600">{discount}% off</span>
-                </>
-              )}
             </div>
-            <p className="text-xs text-slate-500 mt-1">Inclusive of all taxes • GST Invoice Available</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Inclusive of all taxes • GST Invoice Available</p>
           </div>
 
           {/* Color Selection */}
