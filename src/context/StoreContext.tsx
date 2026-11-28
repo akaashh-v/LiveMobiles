@@ -33,7 +33,7 @@ import { generateId } from '../utils/format';
 const STORAGE_KEYS = {
   BRANDS: 'cc_brands_v1',
   PHONES: 'cc_phones_v1',
-  ACCESSORIES: 'cc_accessories_v1',
+  ACCESSORIES: 'cc_accessories_v2',
   CART: 'cc_cart_v1',
   WISHLIST: 'cc_wishlist_v1',
   ORDERS: 'cc_orders_v1',
