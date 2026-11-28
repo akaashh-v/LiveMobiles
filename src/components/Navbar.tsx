@@ -111,7 +111,6 @@ export const Navbar: React.FC = () => {
     { label: 'Smartphones', to: '/smartphones' },
     { label: 'Accessories', to: '/accessories' },
     { label: 'Repair Services', to: '/repair' },
-    { label: 'Offers', to: '/smartphones?sort=discount' },
     { label: 'Contact Us', to: '/contact' },
   ];
 
